@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BlaBlaCare — Share rides in Kraków</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="header">
+    <div class="header-inner">
+      <div class="logo">
+        <span class="logo-icon">🚗</span>
+        <span class="logo-text">BlaBla<span class="logo-accent">Care</span></span>
+        <span class="logo-badge">× Uber</span>
+      </div>
+      <div class="carma-pill" id="carmaPill">
+        <span class="carma-icon">✦</span>
+        <span class="carma-label">Carma</span>
+        <span class="carma-value" id="carmaBalance">320</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="main">
+    <section class="hero">
+      <h1>Share rides. Earn Carma. Help Kraków move together.</h1>
+      <p class="hero-sub">Connect with neighbors going your way — split Uber fares, cut emissions, or ride for kindness.</p>
+    </section>
+
+    <nav class="tabs" role="tablist">
+      <button class="tab active" data-tab="browse" role="tab" aria-selected="true">Browse rides</button>
+      <button class="tab" data-tab="create" role="tab">Create ride</button>
+      <button class="tab" data-tab="swap" role="tab">Ride swap</button>
+      <button class="tab" data-tab="carma" role="tab">Carma</button>
+    </nav>
+
+    <!-- BROWSE RIDES -->
+    <section class="panel active" id="panel-browse" role="tabpanel">
+      <div class="filters">
+        <label class="filter-chip">
+          <input type="checkbox" id="filterWomen" />
+          <span>Women for women</span>
+        </label>
+        <label class="filter-chip">
+          <input type="checkbox" id="filterEco" />
+          <span>Eco-minded</span>
+        </label>
+        <label class="filter-chip">
+          <input type="checkbox" id="filterKindness" />
+          <span>Kindness rides</span>
+        </label>
+        <label class="filter-chip">
+          <input type="checkbox" id="filterSplit" />
+          <span>Split Uber 50%</span>
+        </label>
+        <select id="filterFrom" class="filter-select">
+          <option value="">From anywhere</option>
+        </select>
+        <select id="filterTo" class="filter-select">
+          <option value="">To anywhere</option>
+        </select>
+      </div>
+      <div class="ride-list" id="rideList"></div>
+    </section>
+
+    <!-- CREATE RIDE -->
+    <section class="panel" id="panel-create" role="tabpanel">
+      <form class="form-card" id="createForm">
+        <h2>Offer or request a ride</h2>
+
+        <div class="form-row">
+          <div class="field">
+            <label for="fromPlace">From</label>
+            <select id="fromPlace" required></select>
+          </div>
+          <div class="field">
+            <label for="toPlace">To</label>
+            <select id="toPlace" required></select>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="field">
+            <label for="rideDate">Date</label>
+            <input type="date" id="rideDate" required />
+          </div>
+          <div class="field">
+            <label for="rideTime">Time</label>
+            <input type="time" id="rideTime" value="08:00" required />
+          </div>
+        </div>
+
+        <fieldset class="fieldset">
+          <legend>Schedule</legend>
+          <label class="radio-card">
+            <input type="radio" name="schedule" value="once" checked />
+            <span class="radio-content">
+              <strong>One-time</strong>
+              <small>Single trip on selected date</small>
+            </span>
+          </label>
+          <label class="radio-card">
+            <input type="radio" name="schedule" value="recurring" />
+            <span class="radio-content">
+              <strong>Recurring</strong>
+              <small>Every week on same day & time</small>
+            </span>
+          </label>
+        </fieldset>
+
+        <fieldset class="fieldset">
+          <legend>Your motivation</legend>
+          <div class="motivation-grid">
+            <label class="motivation-chip">
+              <input type="checkbox" name="motivation" value="eco" />
+              <span>🌱 Lower emissions</span>
+            </label>
+            <label class="motivation-chip">
+              <input type="checkbox" name="motivation" value="kindness" />
+              <span>💛 Kindness</span>
+            </label>
+            <label class="motivation-chip">
+              <input type="checkbox" name="motivation" value="women" />
+              <span>🛡️ Women safety</span>
+            </label>
+            <label class="motivation-chip">
+              <input type="checkbox" name="motivation" value="split" />
+              <span>💰 Split Uber 50%</span>
+            </label>
+          </div>
+        </fieldset>
+
+        <fieldset class="fieldset" id="womenSafetyNote">
+          <div class="info-box">
+            <strong>Women safety mode</strong>
+            <p>When enabled, your ride is visible only to verified women riders (profile data synced from Uber women-only preferences). Drivers and passengers must match safety settings.</p>
+          </div>
+        </fieldset>
+
+        <div class="form-row">
+          <div class="field">
+            <label for="seats">Seats available</label>
+            <input type="number" id="seats" min="1" max="4" value="2" />
+          </div>
+          <div class="field">
+            <label for="role">I am</label>
+            <select id="role">
+              <option value="driver">Driving</option>
+              <option value="passenger">Looking for a ride</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="carma-preview">
+          <span>Earn on this ride:</span>
+          <strong id="earnPreview">+15 Carma</strong>
+        </div>
+
+        <button type="submit" class="btn btn-primary">Publish ride</button>
+      </form>
+    </section>
+
+    <!-- RIDE SWAP -->
+    <section class="panel" id="panel-swap" role="tabpanel">
+      <div class="form-card">
+        <h2>Alternating ride swap</h2>
+        <p class="card-desc">Drive together one day, switch roles the next — fair for everyone, fewer cars on the road.</p>
+
+        <div class="swap-visual">
+          <div class="swap-day">
+            <div class="swap-day-label">Day 1 — Mon</div>
+            <div class="swap-lane">
+              <div class="swap-person driver">
+                <span class="avatar">A</span>
+                <span>Anna drives</span>
+              </div>
+              <div class="swap-arrow">→</div>
+              <div class="swap-person passenger">
+                <span class="avatar">K</span>
+                <span>Kasia rides</span>
+              </div>
+            </div>
+            <div class="swap-route">Kazimierz → AGH Campus</div>
+          </div>
+          <div class="swap-divider">⇅ swap</div>
+          <div class="swap-day">
+            <div class="swap-day-label">Day 2 — Tue</div>
+            <div class="swap-lane">
+              <div class="swap-person driver">
+                <span class="avatar">K</span>
+                <span>Kasia drives</span>
+              </div>
+              <div class="swap-arrow">→</div>
+              <div class="swap-person passenger">
+                <span class="avatar">A</span>
+                <span>Anna rides</span>
+              </div>
+            </div>
+            <div class="swap-route">Kazimierz → AGH Campus</div>
+          </div>
+        </div>
+
+        <form id="swapForm" class="swap-form">
+          <div class="form-row">
+            <div class="field">
+              <label for="swapPartner">Partner email</label>
+              <input type="email" id="swapPartner" placeholder="friend@email.com" />
+            </div>
+            <div class="field">
+              <label for="swapRoute">Route</label>
+              <select id="swapRoute"></select>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="field">
+              <label for="swapStart">Start date</label>
+              <input type="date" id="swapStart" />
+            </div>
+            <div class="field">
+              <label for="swapDays">Repeat</label>
+              <select id="swapDays">
+                <option value="weekdays">Weekdays</option>
+                <option value="daily">Daily</option>
+                <option value="custom">Mon & Wed</option>
+              </select>
+            </div>
+          </div>
+          <button type="submit" class="btn btn-primary">Propose swap schedule</button>
+        </form>
+      </div>
+
+      <div class="swap-list" id="swapList"></div>
+    </section>
+
+    <!-- CARMA -->
+    <section class="panel" id="panel-carma" role="tabpanel">
+      <div class="carma-dashboard">
+        <div class="carma-hero-card">
+          <div class="carma-hero-balance">
+            <span class="carma-hero-label">Your Carma</span>
+            <span class="carma-hero-value" id="carmaBalanceLarge">320</span>
+          </div>
+          <p class="carma-hero-desc">Help others commute → earn Carma → spend on rides. Driving, hosting kindness rides, and eco trips earn more.</p>
+        </div>
+
+        <div class="carma-grid">
+          <div class="carma-action-card earn">
+            <h3>Earn Carma</h3>
+            <ul>
+              <li><span>Drive a passenger</span><strong>+15</strong></li>
+              <li><span>Kindness ride (free)</span><strong>+25</strong></li>
+              <li><span>Eco trip (shared car)</span><strong>+20</strong></li>
+              <li><span>Complete ride swap day</span><strong>+10</strong></li>
+              <li><span>Split Uber with match</span><strong>+12</strong></li>
+            </ul>
+          </div>
+          <div class="carma-action-card spend">
+            <h3>Spend Carma</h3>
+            <ul>
+              <li><span>Book a seat</span><strong>−20</strong></li>
+              <li><span>Uber 50% subsidy</span><strong>−30</strong></li>
+              <li><span>Priority women-safe match</span><strong>−10</strong></li>
+              <li><span>Recurring ride slot</span><strong>−50</strong></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="carma-history">
+          <h3>Recent activity</h3>
+          <div id="carmaHistory"></div>
+        </div>
+
+        <div class="demo-actions">
+          <button class="btn btn-secondary" id="demoEarn">Simulate: earn from ride</button>
+          <button class="btn btn-outline" id="demoSpend">Simulate: book with Carma</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <footer class="footer">
+    <p>BlaBlaCare MVP — Kraków demo. Not affiliated with BlaBlaCar or Uber.</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
